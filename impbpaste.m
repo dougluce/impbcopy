@@ -30,8 +30,9 @@ BOOL paste_from_clipboard(NSString *path) {
     NSArray *objectsToPaste = [pasteboard readObjectsForClasses:classArray
                                                         options:options];
     NSImage *image = [objectsToPaste objectAtIndex:0];
+    [image saveAsPNGWithName:path];  // Actually save the image!
     // http://stackoverflow.com/a/3213017/148668
-    [image release];
+    // [image release];
   } else {
     printf("Error: Clipboard doesn't seem to contain an image.\n");
   }
@@ -42,7 +43,7 @@ int main(int argc, char *const argv[]) {
   NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
   if (argc < 2) {
     printf("Usage:\n\n"
-           "Paste clipboard to file:\n    ./impbcopy path/to/file\n\n");
+           "Paste clipboard to file:\n    ./impbpaste path/to/file\n\n");
     return EXIT_FAILURE;
   }
   NSString *path = [NSString stringWithUTF8String:argv[1]];
